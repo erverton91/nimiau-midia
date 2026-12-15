@@ -328,6 +328,30 @@ function buildPage(){
  return true;
 }
 
+
+/* ---------- CONTA (login / cadastro / senha) ---------- */
+var ACC={
+ 'template-account-login':['Minha conta','Que bom te ver <em>de novo.</em>','Entre para acompanhar seus pedidos e comprar mais rápido.'],
+ 'template-account-register':['Criar conta','Crie sua conta <em>em 1 minuto.</em>','Acompanhe seus pedidos e receba as novidades para o seu gato.'],
+ 'template-account-reset':['Recuperar senha','Esqueceu a <em>senha?</em>','Informe o seu e-mail e enviamos um link para você criar uma nova.'],
+ 'template-account-newpass':['Nova senha','Crie uma <em>nova senha.</em>','Escolha uma senha que você vá lembrar.']
+};
+function buildAccount(){
+ var B=D.body,key=null;for(var k in ACC){if(B.classList.contains(k))key=k}
+ var form=$('form input[type=email], form input[type=password]');form=form&&form.closest('form');
+ if(!form)return false;
+ var col=form.closest('[class*="col-"]')||form.parentElement;var t=ACC[key]||['Minha conta',esc((($('h1')||{}).textContent||'Minha conta').trim()),''];
+ hideTheme(true);
+ var perks=[[ic.truck,'Acompanhe seus pedidos','rastreio em todas as entregas'],[sv('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),'Compre mais rápido','seus dados já preenchidos'],[ic.gift,'Ofertas para o seu gato','novidades antes de todo mundo']];
+ var html='<section class="wrap acc"><div class="acc-vis"><img src="'+IMG._conforto+'" alt=""><div class="acc-ov"><small>Nimiau</small><h2>Tudo para o seu gato, <em>num só lugar.</em></h2><ul>'+perks.map(function(p){return '<li><i>'+p[0]+'</i><span><b>'+p[1]+'</b>'+p[2]+'</span></li>'}).join('')+'</ul></div></div>'
+  +'<div class="acc-card"><div class="crumb"><a href="/">Início</a> › '+t[0]+'</div><small class="eyb">'+t[0]+'</small><h1>'+t[1]+'</h1>'+(t[2]?'<p class="acc-sub">'+t[2]+'</p>':'')+'<div id="acc-slot"></div><div class="acc-help">Precisa de ajuda? <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></div></div></section>';
+ var main=el('<main class="nm4 nm4-home nm4-acc" id="nm4-main">'+html+'</main>');
+ $('#nm4-top').after(main);
+ var slot=$('#acc-slot',main);
+ [].slice.call(col.children).forEach(function(c){if(/^H[1-3]$/.test(c.tagName)||/breadcrumb/.test(c.className||''))return;slot.appendChild(c)});
+ return true;
+}
+
 /* ---------- início ---------- */
 function slugFromURL(){var m=location.pathname.match(/\/produtos\/([^/]+)\/?$/);return m?m[1]:''}
 function boot(){
@@ -342,6 +366,7 @@ function boot(){
   else if(slug&&P[slug]){done=buildPDP(slug)}
   if(!done&&(B.classList.contains('template-category')||B.classList.contains('template-search'))){try{done=buildCat(B.classList.contains('template-search'))}catch(e){if(window.console)console.error('[Nimiau v4 cat]',e);var mm=$('#nm4-main');if(mm)mm.remove();$$('[data-nm4-hide]').forEach(function(x){x.removeAttribute('data-nm4-hide')});done=false}}
   if(!done&&B.classList.contains('template-page')){try{done=buildPage()}catch(e){if(window.console)console.error('[Nimiau v4 page]',e);var mp=$('#nm4-main');if(mp)mp.remove();$$('[data-nm4-hide]').forEach(function(x){x.removeAttribute('data-nm4-hide')});done=false}}
+  if(!done&&/template-account/.test(B.className)){try{done=buildAccount()}catch(e){if(window.console)console.error('[Nimiau v4 conta]',e);var ma=$('#nm4-main');if(ma)ma.remove();$$('[data-nm4-hide]').forEach(function(x){x.removeAttribute('data-nm4-hide')});done=false}}
   if(!done){hideTheme(false);B.classList.add('nm4-plain')}
   B.appendChild(el(footHTML()));wireFoot();
   B.appendChild(el('<div class="nm4" id="nm4-fab">'+TPL.fab+'</div>'));

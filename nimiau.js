@@ -252,6 +252,42 @@ function cartEnhance(){
  D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.js-addtocart');if(t&&!t.closest('.nm4'))window.__nm4want=Date.now()},true);
 }
 
+
+/* ---------- CATEGORIA / BUSCA ---------- */
+var CATS={
+ 'produtos':{t:'Presentes de <em>Natal</em>',n:'Presentes de Natal',e:'Coleção completa',d:'Tudo o que a Nimiau tem para o seu gato, com até 19% off e frete grátis para todo o Brasil.',img:function(){return IMG._familia}},
+ 'arranhadores':{t:'Arranhadores',n:'Arranhadores',e:'O instinto no lugar certo',d:'Carpete, sisal e papelão para ele afiar as unhas, se alongar e deixar o seu sofá em paz.',img:function(){return IMG._brincar}},
+ 'camas-e-descanso':{t:'Camas e <em>descanso</em>',n:'Camas e descanso',e:'Cochilos longos e quentinhos',d:'Ninhos e túneis macios para o gato se esconder, se enrolar e dormir do jeito dele.',img:function(){return IMG._conforto}},
+ 'higiene-e-cuidados':{t:'Higiene e <em>cuidados</em>',n:'Higiene e cuidados',e:'Casa limpa sem esforço',d:'Menos areia espalhada e a limpeza da caixinha em poucos segundos.',img:function(){return M+'cat-higiene.jpg'}},
+ 'alimentacao-e-hidratacao':{t:'<em>Alimentação</em>',n:'Alimentação',e:'Mais conforto na hora de comer',d:'Tigela na altura certa para ele comer com a postura confortável.',img:function(){return img('tigela-ergonomica','solucao')}}
+};
+var ORDER=['carpete-adesivo','arranhador-oval','tapete-sisal','cama-tunel','manta-ninho','tapete-coletor','pa-dispenser','tigela-ergonomica'];
+function buildCat(isSearch){
+ var items=$$('.js-item-product');
+ var slugs=[];items.forEach(function(i){var a=$('a[href*="/produtos/"]',i);if(!a)return;var m=a.getAttribute('href').match(/\/produtos\/([^/?#]+)/);if(m&&CAT[m[1]]&&slugs.indexOf(m[1])<0)slugs.push(m[1])});
+ if(!slugs.length)return false;
+ if(items.length>slugs.length)return false; /* tem produto que o código novo não conhece: deixa a página nativa */
+ var key=location.pathname.replace(/^\/|\/$/g,'');var c=CATS[key];
+ if(isSearch){var q=(new URLSearchParams(location.search).get('q')||'').trim();c={t:'Resultados para <em>'+esc(q||'sua busca')+'</em>',n:'Busca',e:'Busca',d:slugs.length+(slugs.length>1?' produtos encontrados.':' produto encontrado.'),img:function(){return IMG._familia}};key=''}
+ if(!c)c={t:esc(($('h1')||{}).textContent||'Coleção'),n:'Coleção',e:'Coleção',d:'',img:function(){return IMG._familia}};
+ hideTheme(true);
+ var nav=Object.keys(CATS).map(function(k){return '<a href="/'+k+'/" class="'+(k===key?'on':'')+'">'+(k==='produtos'?'Tudo':CATS[k].n)+'</a>'}).join('');
+ var html='<section class="c-hero wrap"><div class="c-txt"><div class="crumb"><a href="/">Início</a> › '+esc(c.n)+'</div><small class="eyb">'+esc(c.e)+'</small><h1>'+c.t+'</h1><p>'+esc(c.d)+'</p><div class="c-perks"><span>'+ic.truck+'Frete grátis</span><span>'+ic.card+'12× no cartão</span><span>'+ic.gift+'+10% com NATAL10</span></div></div><div class="c-img"><img src="'+c.img()+'" alt=""><span class="c-tag">até <b>19% OFF</b></span></div></section>'
+  +'<nav class="c-nav wrap">'+nav+'</nav>'
+  +'<section class="wrap c-list"><div class="c-bar"><span id="cCount"></span><label>Ordenar por <select id="cSort"><option value="rel">Mais vendidos</option><option value="lo">Menor preço</option><option value="hi">Maior preço</option><option value="off">Maior desconto</option></select></label></div><div class="grid" id="cGrid"></div></section>';
+ var rest=ORDER.filter(function(k){return slugs.indexOf(k)<0}).slice(0,4);
+ if(rest.length&&key!=='produtos')html+='<section class="wrap sec c-more"><h2 class="ttl">Complete o <span>cantinho</span></h2><div class="grid" id="cMore"></div></section>';
+ html+='<section class="wrap c-cta"><div><small>Presente de Natal</small><h3>Ganhe +10% com o cupom <b>NATAL10</b></h3><p>Vale para toda a loja e soma com os descontos de até 19%.</p></div><a href="#" class="c-btn" data-cupom>Copiar cupom</a></section>';
+ var main=el('<main class="nm4 nm4-home nm4-cat" id="nm4-main">'+html+'</main>');
+ $('#nm4-top').after(main);
+ function render(mode){var l=slugs.slice();if(mode==='lo')l.sort(function(a,b){return CAT[a][1]-CAT[b][1]});if(mode==='hi')l.sort(function(a,b){return CAT[b][1]-CAT[a][1]});if(mode==='off')l.sort(function(a,b){return (1-CAT[b][1]/CAT[b][2])-(1-CAT[a][1]/CAT[a][2])||CAT[b][2]-CAT[b][1]-(CAT[a][2]-CAT[a][1])});
+  $('#cGrid',main).innerHTML=l.map(function(k,i){return card(k,i===0&&mode==='rel'?'Mais vendido':'')}).join('')}
+ render('rel');$('#cCount',main).textContent=slugs.length+(slugs.length>1?' produtos':' produto');
+ $('#cSort',main).onchange=function(){render(this.value)};
+ var mo=$('#cMore',main);if(mo)mo.innerHTML=rest.map(function(k){return card(k)}).join('');
+ return true;
+}
+
 /* ---------- início ---------- */
 function slugFromURL(){var m=location.pathname.match(/\/produtos\/([^/]+)\/?$/);return m?m[1]:''}
 function boot(){
@@ -264,6 +300,7 @@ function boot(){
   var done=false;
   if(isHome){buildHome();done=true}
   else if(slug&&P[slug]){done=buildPDP(slug)}
+  if(!done&&(B.classList.contains('template-category')||B.classList.contains('template-search'))){try{done=buildCat(B.classList.contains('template-search'))}catch(e){if(window.console)console.error('[Nimiau v4 cat]',e);var mm=$('#nm4-main');if(mm)mm.remove();$$('[data-nm4-hide]').forEach(function(x){x.removeAttribute('data-nm4-hide')});done=false}}
   if(!done){hideTheme(false);B.classList.add('nm4-plain')}
   B.appendChild(el(footHTML()));wireFoot();
   B.appendChild(el('<div class="nm4" id="nm4-fab">'+TPL.fab+'</div>'));

@@ -66,7 +66,7 @@ a{color:#0078FF}
 @media (max-width:767px){#nm-side{margin-top:18px}}
 .btn-link,.coupon-btn,[class*="coupon"] .btn,.summary-toggle,.panel-coupon,[id*="coupon"]>.btn,[id*="coupon"] button{border-radius:12px!important}
 #main-row .btn-link,[class*="coupon"]{border-radius:12px}
-.nm-qrow td{border-top:0!important;padding:0 0 14px 85px!important}
+#secondary-column .summary table tr.nm-qrow>td,.summary table tbody tr.nm-qrow>td{border-top:0!important;padding:0 0 14px 85px!important}
 .nm-q{display:flex;align-items:center;gap:14px}
 .summary tr:has(+ .nm-qrow) td{border-bottom:0!important;padding-bottom:6px!important}
 .nm-step{display:inline-flex;align-items:center;border:2px solid #C7C7C7;border-radius:999px;background:#fff;height:32px;overflow:hidden}

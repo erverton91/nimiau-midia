@@ -669,6 +669,8 @@ body.nm4-plain>section,body.nm4-plain>div.container,body.nm4-plain main{font-fam
 }
 
 /* ===== carrinho (modal nativo) ===== */
+[id^="wallet-express-checkout-panel"]{display:none!important}
+#modal-cart,#modal-cart h1,#modal-cart h2,#modal-cart h3,#modal-cart h4,#modal-cart p,#modal-cart span,#modal-cart div,#modal-cart a,#modal-cart input{font-family:"Instrument Sans",system-ui,sans-serif!important}
 #modal-cart .modal-header{font-size:18px;font-weight:700;color:#0f172a}
 #modal-cart .modal-body{background:#f5f7fa}
 #modal-cart .nm-cart-ship{display:flex;align-items:center;gap:10px;background:#e8f2ff;color:#0a2a6b;border:1px solid #c7dcff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;margin:0 0 14px}

@@ -242,6 +242,16 @@ function cartEnhance(){
   var cup=$('.nm-cart-cup',m),tot=$('.cart-total',m);
   if(tot&&!cup){cup=D.createElement('div');cup.className='nm-cart-cup';cup.innerHTML='Use o cupom <b>'+COUPON+'</b> no pagamento e ganhe 10% extra.';tot.parentNode.insertBefore(cup,tot.nextSibling)}
   var b=$('#ajax-cart-submit-div input[type=submit]',m);if(b&&b.value!=='Finalizar compra')b.value='Finalizar compra';
+  var em=$('.js-empty-ajax-cart',m);
+  if(em&&!$('#nm-empty',em)){var al=$('.alert',em);if(al)al.style.display='none';
+   var sug=['carpete-adesivo','arranhador-oval','cama-tunel'].map(function(k){var c=CAT[k];return '<a class="nm-e-it" href="'+purl(k)+'"><img src="'+img(k,'studio')+'" alt=""><span><b>'+esc(c[0])+'</b><em>R$ '+brl(c[1])+' <s>R$ '+brl(c[2])+'</s></em></span><i>›</i></a>'}).join('');
+   var box=D.createElement('div');box.id='nm-empty';
+   box.innerHTML='<div class="nm-e-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24h36l-3 28H17z"/><path d="M24 24v-4a8 8 0 0 1 16 0v4"/><path d="M26 38c2 2 10 2 12 0"/><circle cx="27" cy="32" r="1" fill="currentColor"/><circle cx="37" cy="32" r="1" fill="currentColor"/><path d="M20 14l3 5M44 14l-3 5"/></svg></div>'
+    +'<h3>Seu carrinho está vazio</h3><p>Que tal um presente para o seu gato? Tem frete grátis e até 19% off no Natal.</p>'
+    +'<a class="nm-e-btn" href="/produtos/">Ver os presentes →</a>'
+    +'<div class="nm-e-cup">Ganhe <b>+10%</b> com o cupom <b>'+COUPON+'</b></div>'
+    +'<small class="nm-e-t">Os mais queridos</small><div class="nm-e-list">'+sug+'</div>';
+   em.appendChild(box)}
  }catch(e){}busy=false}
  function go(){var b=$('#ajax-cart-submit-div input[type=submit]');if(!b)return;H.classList.add('nm-going');setTimeout(function(){H.classList.remove('nm-going')},8000);b.click()}
  var tm;new MutationObserver(function(){

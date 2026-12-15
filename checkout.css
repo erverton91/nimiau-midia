@@ -56,6 +56,7 @@ a{color:#0078FF}
 #nm-cupom{margin-top:10px;border:2px dashed #0078FF;border-radius:12px;padding:10px 14px;font-size:13px;color:#0A2A6B;background:#F2F8FF}
 #nm-cupom b{color:#0078FF}
 @media (max-width:767px){
+ html,body{overflow-x:hidden!important}
  .main-container{margin:0!important;padding:18px 14px!important;border:0!important;border-radius:0!important}
  .panel{padding:18px 16px!important}
  .panel-header{font-size:13px!important}
@@ -63,3 +64,5 @@ a{color:#0078FF}
 #secondary-column .table-scrollable{max-height:320px}
 #nm-side{margin-top:0}
 @media (max-width:767px){#nm-side{margin-top:18px}}
+.btn-link,.coupon-btn,[class*="coupon"] .btn,.summary-toggle,.panel-coupon,[id*="coupon"]>.btn,[id*="coupon"] button{border-radius:12px!important}
+#main-row .btn-link,[class*="coupon"]{border-radius:12px}

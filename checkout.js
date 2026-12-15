@@ -1,6 +1,6 @@
 (function(){
  if(!/\/checkout\//.test(location.pathname)||window.__nmco)return;window.__nmco=1;
- var me=document.currentScript&&document.currentScript.src||'';var CSS_URL=me?me.replace(/checkout\.js.*$/,'checkout.css'):'https://cdn.jsdelivr.net/gh/erverton91/nimiau-midia@main/checkout.css';
+ var me=document.currentScript&&document.currentScript.src||'';var CSS_URL=me?me.replace('checkout.js','checkout.css'):'https://cdn.jsdelivr.net/gh/erverton91/nimiau-midia@main/checkout.css';
  var l=document.createElement('link');l.rel='stylesheet';l.href=CSS_URL;document.head.appendChild(l);
  var wa='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
  var chat='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><circle cx="15.5" cy="12" r=".6" fill="currentColor"/></svg>';

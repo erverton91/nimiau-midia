@@ -288,6 +288,36 @@ function buildCat(isSearch){
  return true;
 }
 
+
+/* ---------- PÁGINAS INSTITUCIONAIS ---------- */
+var waIco='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+var PAGES={'sobre-a-nimiau':'Sobre','envios-e-prazos':'Envios e prazos','trocas-e-devolucoes':'Trocas e devoluções','privacidade':'Privacidade'};
+function catTiles(){var C=[['Arranhadores','o instinto no lugar certo',IMG._brincar,'/arranhadores/'],['Camas e descanso','cochilos longos e quentinhos',IMG._conforto,'/camas-e-descanso/'],['Higiene e cuidados','casa limpa sem esforço',M+'cat-higiene.jpg','/higiene-e-cuidados/'],['Alimentação','mais conforto na hora de comer',img('tigela-ergonomica','solucao'),'/alimentacao-e-hidratacao/']];
+ return C.map(function(c){return '<a class="cat" href="'+c[3]+'"><div class="ph"><img loading="lazy" src="'+c[2]+'" alt="'+c[0]+'"><i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 11 3M5 3h6v6"/></svg></i></div><h3>'+c[0]+'</h3><p>'+c[1]+'</p></a>'}).join('')}
+function promise(){var R=[[ic.truck,'Frete grátis','para todo o Brasil, sem valor mínimo'],[sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),'Até 7 dias úteis','com código de rastreio'],[sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/>'),'7 dias para trocar','a partir do recebimento'],[waIco,'Atendimento humano','pelo WhatsApp (31) 99800-4289']];
+ return R.map(function(r){return '<div class="pm"><i>'+r[0]+'</i><b>'+r[1]+'</b><span>'+r[2]+'</span></div>'}).join('')}
+function buildPage(){
+ var key=location.pathname.replace(/^\/|\/$/g,'');
+ var uc=$('.user-content');if(!uc||!PAGES[key])return false;
+ var raw=uc.innerHTML;
+ hideTheme(true);
+ var html;
+ if(key==='sobre-a-nimiau'){
+  html='<section class="ab-hero"><div class="wrap"><div class="ab-txt"><div class="crumb"><a href="/">Início</a> › Sobre a Nimiau</div><small class="eyb">Sobre a Nimiau</small><h1>Feita para quem divide a casa com <em>um gato.</em></h1><p>A Nimiau é uma loja dedicada ao universo dos gatos. Escolhemos peças para o dia a dia de quem vive com eles: lugares para arranhar, descansar, brincar, comer e beber água.</p><div class="ab-btns"><a class="b1" href="/produtos/">Ver os presentes →</a><a class="b2" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+waIco+'Falar no WhatsApp</a></div></div><div class="ab-img"><img src="'+IMG._familia+'" alt="Gato no colo do tutor"></div></div></section>'
+  +'<section class="wrap ab-story"><div class="ab-quote"><small class="eyb">O que nos move</small><blockquote>Em vez de levar o gato até o arranhador, você leva a superfície de arranhar até o <em>canto que ele já escolheu.</em></blockquote></div><div class="ab-car"><a href="/produtos/carpete-adesivo/" class="ab-ph"><img loading="lazy" src="'+img('carpete-adesivo','usos')+'" alt="Carpete adesivo para gatos"></a><div class="ab-cap"><b>Nosso destaque: o carpete adesivo</b><p>Cola direto no sofá, na porta ou no degrau e recorta no formato exato do canto que ele arranha. Sem furos, sem briga.</p><a href="/produtos/carpete-adesivo/">Conhecer o carpete →</a></div></div></section>'
+  +'<section class="wrap sec"><h2 class="ttl">O que a gente <span>escolhe</span></h2><div class="cats">'+catTiles()+'</div></section>'
+  +'<section class="wrap ab-prom"><h2 class="ttl">Como a gente <span>cuida</span></h2><div class="pms">'+promise()+'</div></section>'
+  +'<section class="wrap pg-cta"><div><small>Fale com a gente</small><h3>Ficou com alguma dúvida sobre o seu gato?</h3><p>A gente responde pelo WhatsApp e ajuda a escolher a peça certa para ele.</p></div><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener" class="c-btn">'+waIco+'Chamar no WhatsApp</a></section>';
+ }else{
+  var nav=Object.keys(PAGES).map(function(k){return '<a href="/'+k+'/" class="'+(k===key?'on':'')+'">'+PAGES[k]+'</a>'}).join('');
+  html='<section class="pg-hero"><div class="wrap"><div class="crumb"><a href="/">Início</a> › Ajuda</div><small class="eyb">Central de ajuda</small><h1>'+esc((($('h1')||{}).textContent||PAGES[key]).trim())+'</h1><nav class="pg-nav">'+nav+'</nav></div></section>'
+  +'<section class="wrap pg-body"><article class="pg-txt">'+raw+'</article><aside class="pg-side"><div class="sc"><i>'+waIco+'</i><b>Precisa de ajuda?</b><p>Fale com a gente pelo WhatsApp e informe o número do pedido.</p><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">(31) 99800-4289</a></div><div class="pms sm">'+promise()+'</div></aside></section>';
+ }
+ var main=el('<main class="nm4 nm4-home nm4-page'+(key==='sobre-a-nimiau'?' nm4-about':'')+'" id="nm4-main">'+html+'</main>');
+ $('#nm4-top').after(main);
+ return true;
+}
+
 /* ---------- início ---------- */
 function slugFromURL(){var m=location.pathname.match(/\/produtos\/([^/]+)\/?$/);return m?m[1]:''}
 function boot(){
@@ -301,6 +331,7 @@ function boot(){
   if(isHome){buildHome();done=true}
   else if(slug&&P[slug]){done=buildPDP(slug)}
   if(!done&&(B.classList.contains('template-category')||B.classList.contains('template-search'))){try{done=buildCat(B.classList.contains('template-search'))}catch(e){if(window.console)console.error('[Nimiau v4 cat]',e);var mm=$('#nm4-main');if(mm)mm.remove();$$('[data-nm4-hide]').forEach(function(x){x.removeAttribute('data-nm4-hide')});done=false}}
+  if(!done&&B.classList.contains('template-page')){try{done=buildPage()}catch(e){if(window.console)console.error('[Nimiau v4 page]',e);var mp=$('#nm4-main');if(mp)mp.remove();$$('[data-nm4-hide]').forEach(function(x){x.removeAttribute('data-nm4-hide')});done=false}}
   if(!done){hideTheme(false);B.classList.add('nm4-plain')}
   B.appendChild(el(footHTML()));wireFoot();
   B.appendChild(el('<div class="nm4" id="nm4-fab">'+TPL.fab+'</div>'));

@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap");
+/* Nimiau – checkout no estilo do FAQ */
+body{background:#fff!important;font-family:"Instrument Sans",system-ui,-apple-system,sans-serif!important;color:#0C0E13!important;-webkit-font-smoothing:antialiased}
+body *:not(svg):not(path):not([class*="icon"]){font-family:inherit}
+.headbar{background:#fff!important;border-bottom:1px solid #EEE!important;box-shadow:none!important}
+.headbar .container{padding-top:6px;padding-bottom:6px}
+.main-container{max-width:1160px!important;margin-top:28px!important;margin-bottom:60px!important;padding:44px 48px!important;border:1px solid #E3E3E3!important;border-radius:28px!important;background:#fff!important}
+/* passos */
+.breadcrumb-timeline-item{color:#9A9CA3!important;font-weight:600!important;font-size:13px!important}
+.breadcrumb-timeline-item.current{color:#0078FF!important}
+.breadcrumb-timeline-item.current svg,.breadcrumb-timeline-item.current [class*="circle"]{color:#0078FF!important;border-color:#0078FF!important}
+.breadcrumb-timeline-line{background:#DADADA!important;height:2px!important}
+/* blocos */
+.panel{border:2px solid #C7C7C7!important;border-radius:14px!important;padding:22px 24px!important;background:#fff!important;box-shadow:none!important;margin-bottom:14px!important;transition:border-color .25s}
+.panel:focus-within{border-color:#0078FF!important}
+.panel.p-none{padding:18px 20px!important}
+.panel-header{font-size:15px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#0C0E13!important;background:transparent!important;border:0!important;padding:0 0 14px!important;margin:0!important;position:static!important}
+.panel-header::before{content:"// ";color:#0078FF}
+/* campos */
+.form-control{border:2px solid #DADADA!important;border-radius:12px!important;height:50px!important;font-size:15px!important;color:#0C0E13!important;background:#fff!important;box-shadow:none!important;padding-left:16px!important}
+.form-control:focus{border-color:#0078FF!important;box-shadow:0 0 0 4px rgba(0,120,255,.12)!important}
+select.form-control{padding-right:36px!important}
+.input-label{color:#7A808C!important;font-size:14px!important;left:18px!important}
+.form-options-label{font-size:14px!important;color:#3A3F4B!important}
+.form-group-icon{border-radius:5px!important;border-color:#C7C7C7!important}
+.radio-group,.list-group-item,.form-options-container,.shipping-option,.payment-option{border-radius:12px!important}
+.list-group-item{border:2px solid #DADADA!important;margin-bottom:8px!important}
+.list-group-item.active,.list-group-item:has(input:checked){border-color:#0078FF!important;background:#F2F8FF!important}
+a{color:#0078FF}
+/* botões */
+.btn-primary{background:#0078FF!important;border-color:#0078FF!important;border-radius:12px!important;min-height:54px!important;font-size:16px!important;font-weight:700!important;letter-spacing:.02em!important;text-transform:none!important;box-shadow:0 12px 26px rgba(0,120,255,.28)!important;transition:transform .15s,box-shadow .15s}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 16px 32px rgba(0,120,255,.34)!important}
+.btn-secondary,.btn-default{border-radius:12px!important;border:2px solid #DADADA!important;font-weight:600!important}
+/* resumo */
+.summary-details{border:0!important;border-radius:18px!important;background:#F7F5F1!important;padding:20px!important}
+.summary-img{border-radius:12px!important;overflow:hidden;background:#fff!important}
+.summary-img img{border-radius:12px!important}
+.table td{border-color:#E6E3DD!important;vertical-align:middle!important}
+.table-product-name{font-size:14px!important;font-weight:600!important;color:#0C0E13!important;line-height:1.35!important}
+.table-price{font-size:14px!important;font-weight:700!important}
+.table-price-compare{font-size:12px!important;color:#9A9CA3!important;font-weight:500!important}
+.table-subtotal,.table-total{font-size:15px!important}
+[class*="table-total"]{font-weight:700!important}
+.summary [class*="coupon"] a,.summary a{color:#0078FF!important;font-weight:600!important}
+/* cartões extras */
+#nm-help{margin-top:14px;background:#0078FF;color:#fff;border-radius:14px;padding:22px 22px 20px}
+#nm-help i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8)}
+#nm-help i svg{width:16px;height:16px}
+#nm-help b{display:block;font-size:17px;margin-top:14px}
+#nm-help p{margin:4px 0 16px;font-size:13.5px;opacity:.9}
+#nm-help a{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0078FF!important;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px;text-decoration:none!important}
+#nm-help a svg{width:14px;height:14px}
+#nm-trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#nm-trust div{border:2px solid #E3E3E3;border-radius:12px;padding:10px 12px;font-size:12px;color:#3A3F4B;line-height:1.3}
+#nm-trust b{display:block;color:#0C0E13;font-size:13px}
+#nm-cupom{margin-top:10px;border:2px dashed #0078FF;border-radius:12px;padding:10px 14px;font-size:13px;color:#0A2A6B;background:#F2F8FF}
+#nm-cupom b{color:#0078FF}
+@media (max-width:767px){
+ .main-container{margin:0!important;padding:18px 14px!important;border:0!important;border-radius:0!important}
+ .panel{padding:18px 16px!important}
+ .panel-header{font-size:13px!important}
+}
+#secondary-column .table-scrollable{max-height:320px}
+#nm-side{margin-top:0}
+@media (max-width:767px){#nm-side{margin-top:18px}}

@@ -509,7 +509,10 @@ body.nm4-plain>section,body.nm4-plain>div.container,body.nm4-plain main{font-fam
 
 
 /* ===== categoria ===== */
-.nm4-cat{padding-bottom:96px}
+.nm4-cat{padding-bottom:0}
+.nm4-cat .c-more{padding:88px 32px 0}
+.nm4 .card .badge{transform:none!important;left:10px;top:10px;white-space:nowrap}
+.nm4 .pr .now em{white-space:nowrap}
 .nm4-cat .c-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:0;margin-top:28px;background:var(--cream);border-radius:28px;overflow:hidden;min-height:400px;padding:0!important;max-width:calc(var(--max) - 64px)}
 .nm4-cat .c-txt{padding:44px 52px;display:flex;flex-direction:column;justify-content:center}
 .nm4-cat .crumb{font-size:13px;color:var(--mute);margin-bottom:26px}
@@ -554,6 +557,10 @@ body.nm4-plain>section,body.nm4-plain>div.container,body.nm4-plain main{font-fam
  .nm4-cat .c-bar{font-size:13px}
  .nm4-cat .c-bar select{height:36px;font-size:13px}
  .nm4-home.nm4-cat .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .nm4-cat .c-more{padding:56px 18px 0}
+ .nm4 .xm .chip{display:none}
+ .nm4 .xm .row{justify-content:flex-start}
+ .nm4 .card .badge{font-size:10px;padding:4px 8px}
  .nm4-cat .c-cta{flex-direction:column;align-items:flex-start;margin:56px 14px 0;padding:28px 22px!important}
  .nm4-cat .c-cta h3{font-size:22px}
 }

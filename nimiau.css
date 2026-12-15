@@ -638,7 +638,7 @@ body.nm4-plain>section,body.nm4-plain>div.container,body.nm4-plain main{font-fam
 .nm4-page .pms.sm .pm b{font-size:14px}
 .nm4-page .pms.sm .pm span{font-size:12px}
 .nm4-page.nm4-home{padding-bottom:0}
-.nm4-page .pg-txt .container,.nm4-page .pg-txt .row,.nm4-page .pg-txt [class*="col-"]{max-width:none!important;width:auto!important;padding:0!important;margin:0!important;flex:none!important;float:none!important}
+.nm4-page .pg-txt .container,.nm4-page .pg-txt .row,.nm4-page .pg-txt [class*="col-"]{display:block!important;max-width:none!important;width:auto!important;padding:0!important;margin:0!important;flex:none!important;float:none!important}
 .nm4-about .ab-img img{object-position:89% 50%}
 .nm4-cat .c-img img{object-position:85% 50%}
 @media (max-width:900px){

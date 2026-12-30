@@ -10,7 +10,7 @@
   var anchor=mob?document.querySelector('#main-column'):document.querySelector('#secondary-column .summary.d-md-block, #secondary-column .summary.d-none');
   if(!anchor)return;
   var wrap=document.createElement('div');wrap.id='nm-side';
-  wrap.innerHTML='<div id="nm-cupom">Use o cupom <b>NATAL10</b> em "Adicionar cupom de desconto" e ganhe +10%.</div>'
+  wrap.innerHTML='<div id="nm-cupom">Frete grátis para todo o Brasil, com código de rastreio.</div>'
    +'<div id="nm-help"><i>'+chat+'</i><b>Ficou alguma dúvida?</b><p>Nosso time responde rapidinho.</p><a href="https://wa.me/5531998004289" target="_blank" rel="noopener">'+wa+'Chamar no WhatsApp</a></div>'
    +'<div id="nm-trust"><div><b>Frete grátis</b>para todo o Brasil</div><div><b>Troca em 7 dias</b>sem burocracia</div><div><b>Pagamento seguro</b>Pix, cartão ou boleto</div><div><b>Rastreio</b>em todos os pedidos</div></div>';
   if(mob)anchor.appendChild(wrap);else anchor.parentNode.insertBefore(wrap,anchor.nextSibling);
